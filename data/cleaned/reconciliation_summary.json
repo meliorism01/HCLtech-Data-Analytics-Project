@@ -1,0 +1,18 @@
+{
+  "raw_row_count": 5165,
+  "cleaned_row_count": 5030,
+  "rejected_row_count": 135,
+  "rejection_breakdown": {
+    "DUPLICATE_ORDER_LINE": 45,
+    "NULL_CRITICAL_FIELD": 40,
+    "NEGATIVE_OR_NON_POSITIVE_AMOUNT": 30,
+    "INVALID_DATE_FORMAT": 20
+  },
+  "distinct_orders": 3200,
+  "total_sales": 3060091.23,
+  "total_cost": 1736843.5,
+  "total_gross_profit": 1323247.73,
+  "total_units": 11367,
+  "date_min": "2024-01-01",
+  "date_max": "2025-12-31"
+}

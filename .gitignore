@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/demo_retail.db
+*.pbix~
+.DS_Store

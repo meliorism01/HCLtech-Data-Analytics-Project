@@ -1,0 +1,251 @@
+customer_sk,customer_id,customer_name,segment
+1,CUST-0001,Emma Sharma,Corporate
+2,CUST-0002,Mason Williams,Consumer
+3,CUST-0003,Emma Hernandez,Corporate
+4,CUST-0004,Liam Martinez,Consumer
+5,CUST-0005,Aarav Patel,Consumer
+6,CUST-0006,Aarav Davis,Consumer
+7,CUST-0007,Rohan Williams,Consumer
+8,CUST-0008,Ethan Wilson,Home Office
+9,CUST-0009,Olivia Lopez,Consumer
+10,CUST-0010,Ethan Johnson,Consumer
+11,CUST-0011,Lucas Patel,Consumer
+12,CUST-0012,Emma Jones,Home Office
+13,CUST-0013,Ethan Wilson,Consumer
+14,CUST-0014,Chloe Davis,Consumer
+15,CUST-0015,Ananya Patel,Corporate
+16,CUST-0016,Mia Martinez,Consumer
+17,CUST-0017,Liam Sharma,Corporate
+18,CUST-0018,Ava Patel,Home Office
+19,CUST-0019,Emma Garcia,Consumer
+20,CUST-0020,Mia Johnson,Consumer
+21,CUST-0021,Sophia Hernandez,Consumer
+22,CUST-0022,Liam Martinez,Corporate
+23,CUST-0023,Mason Johnson,Consumer
+24,CUST-0024,Ethan Hernandez,Corporate
+25,CUST-0025,Mason Hernandez,Consumer
+26,CUST-0026,Priya Williams,Home Office
+27,CUST-0027,Lucas Garcia,Consumer
+28,CUST-0028,Sophia Martinez,Home Office
+29,CUST-0029,Lucas Williams,Corporate
+30,CUST-0030,Ananya Hernandez,Consumer
+31,CUST-0031,Ethan Johnson,Consumer
+32,CUST-0032,Ethan Lopez,Corporate
+33,CUST-0033,Ananya Jones,Consumer
+34,CUST-0034,Noah Davis,Consumer
+35,CUST-0035,Priya Anderson,Consumer
+36,CUST-0036,Olivia Wilson,Corporate
+37,CUST-0037,Liam Garcia,Consumer
+38,CUST-0038,Chloe Davis,Consumer
+39,CUST-0039,Aarav Hernandez,Corporate
+40,CUST-0040,Ethan Wilson,Corporate
+41,CUST-0041,Emma Brown,Consumer
+42,CUST-0042,Chloe Sharma,Home Office
+43,CUST-0043,Ethan Davis,Corporate
+44,CUST-0044,Emma Anderson,Corporate
+45,CUST-0045,Sophia Johnson,Consumer
+46,CUST-0046,Olivia Davis,Home Office
+47,CUST-0047,Aarav Martinez,Consumer
+48,CUST-0048,Aarav Patel,Home Office
+49,CUST-0049,Ava Williams,Consumer
+50,CUST-0050,Liam Patel,Corporate
+51,CUST-0051,Liam Wilson,Corporate
+52,CUST-0052,Noah Johnson,Corporate
+53,CUST-0053,Olivia Brown,Corporate
+54,CUST-0054,Rohan Williams,Home Office
+55,CUST-0055,Sophia Lopez,Consumer
+56,CUST-0056,Mia Miller,Home Office
+57,CUST-0057,Chloe Patel,Consumer
+58,CUST-0058,Liam Jones,Consumer
+59,CUST-0059,Mason Martinez,Consumer
+60,CUST-0060,Liam Lopez,Corporate
+61,CUST-0061,Mason Patel,Home Office
+62,CUST-0062,Lucas Patel,Corporate
+63,CUST-0063,Ethan Hernandez,Consumer
+64,CUST-0064,Noah Lopez,Home Office
+65,CUST-0065,Daniel Williams,Corporate
+66,CUST-0066,Rohan Williams,Consumer
+67,CUST-0067,Rohan Jones,Consumer
+68,CUST-0068,Chloe Anderson,Corporate
+69,CUST-0069,Emma Sharma,Consumer
+70,CUST-0070,Lucas Wilson,Home Office
+71,CUST-0071,Mason Williams,Consumer
+72,CUST-0072,Chloe Johnson,Consumer
+73,CUST-0073,Ethan Miller,Consumer
+74,CUST-0074,Liam Miller,Corporate
+75,CUST-0075,Emma Sharma,Corporate
+76,CUST-0076,Aarav Patel,Home Office
+77,CUST-0077,Mason Johnson,Consumer
+78,CUST-0078,Daniel Williams,Home Office
+79,CUST-0079,Priya Johnson,Consumer
+80,CUST-0080,Ananya Brown,Home Office
+81,CUST-0081,Chloe Brown,Consumer
+82,CUST-0082,Daniel Johnson,Consumer
+83,CUST-0083,Sophia Sharma,Corporate
+84,CUST-0084,Priya Lopez,Consumer
+85,CUST-0085,Priya Martinez,Consumer
+86,CUST-0086,Olivia Sharma,Home Office
+87,CUST-0087,Liam Anderson,Consumer
+88,CUST-0088,Liam Hernandez,Home Office
+89,CUST-0089,Ananya Patel,Home Office
+90,CUST-0090,Mason Martinez,Corporate
+91,CUST-0091,Liam Garcia,Corporate
+92,CUST-0092,Lucas Brown,Consumer
+93,CUST-0093,Lucas Williams,Consumer
+94,CUST-0094,Noah Hernandez,Corporate
+95,CUST-0095,Chloe Jones,Home Office
+96,CUST-0096,Liam Sharma,Consumer
+97,CUST-0097,Emma Patel,Corporate
+98,CUST-0098,Ethan Johnson,Home Office
+99,CUST-0099,Liam Williams,Consumer
+100,CUST-0100,Olivia Miller,Home Office
+101,CUST-0101,Ava Martinez,Home Office
+102,CUST-0102,Aarav Hernandez,Corporate
+103,CUST-0103,Ava Hernandez,Consumer
+104,CUST-0104,Noah Brown,Consumer
+105,CUST-0105,Emma Lopez,Corporate
+106,CUST-0106,Ethan Brown,Corporate
+107,CUST-0107,Lucas Williams,Corporate
+108,CUST-0108,Ethan Davis,Consumer
+109,CUST-0109,Priya Patel,Corporate
+110,CUST-0110,Ethan Sharma,Consumer
+111,CUST-0111,Noah Hernandez,Home Office
+112,CUST-0112,Olivia Lopez,Consumer
+113,CUST-0113,Rohan Davis,Consumer
+114,CUST-0114,Liam Lopez,Home Office
+115,CUST-0115,Priya Anderson,Consumer
+116,CUST-0116,Noah Garcia,Consumer
+117,CUST-0117,Ava Jones,Home Office
+118,CUST-0118,Priya Jones,Consumer
+119,CUST-0119,Mason Hernandez,Consumer
+120,CUST-0120,Rohan Martinez,Corporate
+121,CUST-0121,Mason Anderson,Consumer
+122,CUST-0122,Olivia Garcia,Consumer
+123,CUST-0123,Lucas Wilson,Home Office
+124,CUST-0124,Mason Brown,Consumer
+125,CUST-0125,Emma Garcia,Home Office
+126,CUST-0126,Daniel Williams,Consumer
+127,CUST-0127,Chloe Jones,Consumer
+128,CUST-0128,Mason Williams,Consumer
+129,CUST-0129,Sophia Garcia,Consumer
+130,CUST-0130,Liam Wilson,Consumer
+131,CUST-0131,Ananya Hernandez,Home Office
+132,CUST-0132,Lucas Sharma,Consumer
+133,CUST-0133,Ethan Johnson,Corporate
+134,CUST-0134,Ethan Sharma,Consumer
+135,CUST-0135,Rohan Jones,Corporate
+136,CUST-0136,Lucas Garcia,Corporate
+137,CUST-0137,Emma Garcia,Home Office
+138,CUST-0138,Sophia Brown,Consumer
+139,CUST-0139,Rohan Sharma,Corporate
+140,CUST-0140,Sophia Jones,Consumer
+141,CUST-0141,Lucas Martinez,Consumer
+142,CUST-0142,Emma Lopez,Home Office
+143,CUST-0143,Ava Hernandez,Consumer
+144,CUST-0144,Ananya Lopez,Consumer
+145,CUST-0145,Noah Williams,Consumer
+146,CUST-0146,Ananya Hernandez,Corporate
+147,CUST-0147,Olivia Martinez,Corporate
+148,CUST-0148,Ananya Davis,Home Office
+149,CUST-0149,Ava Brown,Consumer
+150,CUST-0150,Lucas Miller,Consumer
+151,CUST-0151,Sophia Davis,Consumer
+152,CUST-0152,Olivia Hernandez,Consumer
+153,CUST-0153,Lucas Patel,Corporate
+154,CUST-0154,Mason Hernandez,Consumer
+155,CUST-0155,Sophia Johnson,Consumer
+156,CUST-0156,Mason Miller,Corporate
+157,CUST-0157,Liam Miller,Consumer
+158,CUST-0158,Sophia Lopez,Corporate
+159,CUST-0159,Daniel Garcia,Consumer
+160,CUST-0160,Aarav Wilson,Home Office
+161,CUST-0161,Emma Wilson,Consumer
+162,CUST-0162,Olivia Wilson,Home Office
+163,CUST-0163,Chloe Sharma,Corporate
+164,CUST-0164,Emma Miller,Consumer
+165,CUST-0165,Chloe Hernandez,Corporate
+166,CUST-0166,Lucas Wilson,Home Office
+167,CUST-0167,Rohan Anderson,Home Office
+168,CUST-0168,Chloe Johnson,Corporate
+169,CUST-0169,Daniel Miller,Consumer
+170,CUST-0170,Mason Anderson,Corporate
+171,CUST-0171,Daniel Hernandez,Consumer
+172,CUST-0172,Chloe Patel,Corporate
+173,CUST-0173,Mason Brown,Consumer
+174,CUST-0174,Liam Johnson,Consumer
+175,CUST-0175,Ananya Lopez,Consumer
+176,CUST-0176,Sophia Patel,Consumer
+177,CUST-0177,Lucas Davis,Consumer
+178,CUST-0178,Priya Williams,Home Office
+179,CUST-0179,Ananya Wilson,Corporate
+180,CUST-0180,Aarav Anderson,Home Office
+181,CUST-0181,Ananya Miller,Consumer
+182,CUST-0182,Mia Brown,Corporate
+183,CUST-0183,Rohan Davis,Corporate
+184,CUST-0184,Mason Miller,Consumer
+185,CUST-0185,Rohan Miller,Consumer
+186,CUST-0186,Lucas Hernandez,Corporate
+187,CUST-0187,Ananya Lopez,Consumer
+188,CUST-0188,Chloe Johnson,Home Office
+189,CUST-0189,Aarav Garcia,Corporate
+190,CUST-0190,Aarav Patel,Corporate
+191,CUST-0191,Noah Anderson,Consumer
+192,CUST-0192,Priya Brown,Consumer
+193,CUST-0193,Sophia Miller,Consumer
+194,CUST-0194,Ananya Brown,Corporate
+195,CUST-0195,Rohan Brown,Home Office
+196,CUST-0196,Daniel Sharma,Corporate
+197,CUST-0197,Priya Jones,Consumer
+198,CUST-0198,Liam Wilson,Home Office
+199,CUST-0199,Priya Wilson,Consumer
+200,CUST-0200,Mason Williams,Home Office
+201,CUST-0201,Noah Williams,Consumer
+202,CUST-0202,Emma Martinez,Home Office
+203,CUST-0203,Chloe Lopez,Consumer
+204,CUST-0204,Mia Johnson,Corporate
+205,CUST-0205,Emma Wilson,Corporate
+206,CUST-0206,Ava Patel,Corporate
+207,CUST-0207,Ava Martinez,Corporate
+208,CUST-0208,Ananya Garcia,Home Office
+209,CUST-0209,Sophia Patel,Corporate
+210,CUST-0210,Mason Patel,Corporate
+211,CUST-0211,Ava Anderson,Corporate
+212,CUST-0212,Emma Wilson,Home Office
+213,CUST-0213,Priya Jones,Corporate
+214,CUST-0214,Mia Patel,Corporate
+215,CUST-0215,Lucas Sharma,Home Office
+216,CUST-0216,Daniel Patel,Consumer
+217,CUST-0217,Mia Hernandez,Home Office
+218,CUST-0218,Chloe Lopez,Consumer
+219,CUST-0219,Olivia Lopez,Corporate
+220,CUST-0220,Ethan Martinez,Corporate
+221,CUST-0221,Daniel Miller,Consumer
+222,CUST-0222,Ethan Jones,Home Office
+223,CUST-0223,Liam Brown,Home Office
+224,CUST-0224,Mason Wilson,Consumer
+225,CUST-0225,Ananya Jones,Consumer
+226,CUST-0226,Lucas Johnson,Consumer
+227,CUST-0227,Mia Wilson,Consumer
+228,CUST-0228,Ethan Martinez,Corporate
+229,CUST-0229,Ethan Davis,Consumer
+230,CUST-0230,Sophia Patel,Consumer
+231,CUST-0231,Rohan Miller,Corporate
+232,CUST-0232,Mason Lopez,Consumer
+233,CUST-0233,Daniel Miller,Corporate
+234,CUST-0234,Liam Brown,Consumer
+235,CUST-0235,Mason Brown,Corporate
+236,CUST-0236,Mia Miller,Corporate
+237,CUST-0237,Mia Garcia,Home Office
+238,CUST-0238,Lucas Jones,Corporate
+239,CUST-0239,Ethan Brown,Consumer
+240,CUST-0240,Emma Lopez,Consumer
+241,CUST-0241,Emma Lopez,Corporate
+242,CUST-0242,Olivia Williams,Consumer
+243,CUST-0243,Daniel Brown,Corporate
+244,CUST-0244,Ava Patel,Home Office
+245,CUST-0245,Ava Williams,Consumer
+246,CUST-0246,Ava Sharma,Corporate
+247,CUST-0247,Noah Brown,Consumer
+248,CUST-0248,Priya Davis,Consumer
+249,CUST-0249,Noah Hernandez,Home Office
+250,CUST-0250,Daniel Patel,Home Office

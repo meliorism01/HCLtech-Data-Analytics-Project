@@ -1,0 +1,45 @@
+-- ============================================================================
+-- dax_measures.dax
+-- Power BI DAX Measures for Sales Performance Dashboard
+-- ============================================================================
+
+-- 1. Total Sales (Revenue)
+Total Sales = SUM(fact_sales[sales_amount])
+
+-- 2. Total Orders (Distinct Order Count)
+Total Orders = DISTINCTCOUNT(fact_sales[order_id])
+
+-- 3. Total Units Sold
+Total Units Sold = SUM(fact_sales[quantity])
+
+-- 4. Average Order Value (AOV)
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+-- 5. Gross Profit
+Gross Profit = SUM(fact_sales[gross_profit])
+
+-- 6. Gross Profit Margin %
+Profit Margin % = DIVIDE([Gross Profit], [Total Sales], 0)
+
+-- 7. Prior Month Sales & MoM Growth %
+Prior Month Sales =
+CALCULATE(
+    [Total Sales],
+    DATEADD(dim_date[full_date], -1, MONTH)
+)
+
+MoM Sales Growth % =
+VAR CurrentSales = [Total Sales]
+VAR PrevSales = [Prior Month Sales]
+RETURN
+DIVIDE(CurrentSales - PrevSales, PrevSales, BLANK())
+
+-- 8. Top 10 Products Sales (Dynamic Rank)
+Product Sales Rank =
+RANKX(
+    ALLSELECTED(dim_product[product_name]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)

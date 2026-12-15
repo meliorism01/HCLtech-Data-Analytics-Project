@@ -1,0 +1,13 @@
+region_sk,region_name,country,state_name,city
+1,Central,United States,Illinois,Chicago
+2,Central,United States,Minnesota,Minneapolis
+3,Central,United States,Texas,Austin
+4,East,United States,Massachusetts,Boston
+5,East,United States,New York,New York
+6,East,United States,Pennsylvania,Philadelphia
+7,South,United States,Florida,Miami
+8,South,United States,Georgia,Atlanta
+9,South,United States,North Carolina,Charlotte
+10,West,United States,California,San Francisco
+11,West,United States,Colorado,Denver
+12,West,United States,Washington,Seattle

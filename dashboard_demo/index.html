@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Performance Dashboard — Interactive Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="./dashboard_data.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --navy: #0f2942;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .header {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .header h1 { font-size: 1.35rem; font-weight: 700; }
+    .header p { font-size: 0.85rem; color: #cbd5e1; margin-top: 2px; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .slicers {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    .slicer-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .slicer-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .reset-btn {
+      padding: 9px 14px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--accent); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-value { font-size: 1.45rem; font-weight: 800; margin-top: 6px; color: var(--navy); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chart-box { position: relative; height: 280px; }
+    .breadcrumb { font-size: 0.82rem; color: var(--muted); }
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+    td.num, th.num { text-align: right; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover { background: var(--accent-soft); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Retail &amp; E-Commerce Sales Performance Dashboard</h1>
+      <p>Interactive Power BI Prototype &bull; Star Schema Verified (CSV &harr; SQL &harr; BI &lt; 0.1% variance)</p>
+    </div>
+    <div class="badge" id="rowBadge">Loading...</div>
+  </div>
+
+  <!-- Slicers (4 Slicers >= 3 required) -->
+  <div class="slicers">
+    <div class="slicer-group">
+      <label for="slicerRegion">Region Slicer</label>
+      <select id="slicerRegion"><option value="ALL">All Regions</option></select>
+    </div>
+    <div class="slicer-group">
+      <label for="slicerYear">Year Slicer</label>
+      <select id="slicerYear"><option value="ALL">All Years</option></select>
+    </div>
+    <div class="slicer-group">
+      <label for="slicerCategory">Category Slicer</label>
+      <select id="slicerCategory"><option value="ALL">All Categories</option></select>
+    </div>
+    <div class="slicer-group">
+      <label for="slicerSegment">Segment Slicer</label>
+      <select id="slicerSegment"><option value="ALL">All Segments</option></select>
+    </div>
+    <button class="reset-btn" id="resetBtn">Reset All Slicers</button>
+  </div>
+
+  <!-- 6 KPI Cards (>= 5 required) -->
+  <div class="kpis">
+    <div class="kpi-card"><div class="kpi-label">Total Sales</div><div class="kpi-value" id="kpiSales">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Gross Profit</div><div class="kpi-value" id="kpiProfit">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Profit Margin %</div><div class="kpi-value" id="kpiMargin">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Orders</div><div class="kpi-value" id="kpiOrders">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Units Sold</div><div class="kpi-value" id="kpiUnits">-</div></div>
+    <div class="kpi-card"><div class="kpi-label">Avg Order Value</div><div class="kpi-value" id="kpiAov">-</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Monthly Sales Trend</div>
+      <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Regional Sales &amp; Profit</div>
+      <div class="chart-box"><canvas id="regionChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Top 10 Products by Revenue</div>
+      <div class="chart-box"><canvas id="top10Chart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">
+        <span>Product Drill-Down (Click a row to drill down)</span>
+        <span class="breadcrumb" id="drillBreadcrumb"></span>
+      </div>
+      <div style="max-height: 280px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th id="drillColHeader">Category</th>
+              <th class="num">Units</th>
+              <th class="num">Total Sales</th>
+              <th class="num">Gross Profit</th>
+              <th class="num">Margin %</th>
+            </tr>
+          </thead>
+          <tbody id="drillBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = window.DASHBOARD_DATA || [];
+    const fmtUSD = (v) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (v) => v.toLocaleString("en-US");
+
+    let drillCategory = null;
+    let drillSubCategory = null;
+    let monthlyChart, regionChart, top10Chart;
+
+    function populateSlicer(id, values) {
+      const sel = document.getElementById(id);
+      values.sort().forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
+      });
+    }
+
+    populateSlicer("slicerRegion", [...new Set(DATA.map(d => d.region))]);
+    populateSlicer("slicerYear", [...new Set(DATA.map(d => String(d.year_num)))]);
+    populateSlicer("slicerCategory", [...new Set(DATA.map(d => d.category))]);
+    populateSlicer("slicerSegment", [...new Set(DATA.map(d => d.segment))]);
+
+    function getFiltered() {
+      const reg = document.getElementById("slicerRegion").value;
+      const yr = document.getElementById("slicerYear").value;
+      const cat = document.getElementById("slicerCategory").value;
+      const seg = document.getElementById("slicerSegment").value;
+      return DATA.filter(d =>
+        (reg === "ALL" || d.region === reg) &&
+        (yr === "ALL" || String(d.year_num) === yr) &&
+        (cat === "ALL" || d.category === cat) &&
+        (seg === "ALL" || d.segment === seg)
+      );
+    }
+
+    function render() {
+      const rows = getFiltered();
+      document.getElementById("rowBadge").textContent = `${fmtInt(rows.length)} / ${fmtInt(DATA.length)} Line Items`;
+
+      const totalSales = rows.reduce((s, r) => s + r.sales_amount, 0);
+      const totalProfit = rows.reduce((s, r) => s + r.gross_profit, 0);
+      const totalUnits = rows.reduce((s, r) => s + r.quantity, 0);
+      const totalOrders = new Set(rows.map(r => r.order_id)).size;
+      const marginPct = totalSales > 0 ? (totalProfit / totalSales) * 100 : 0;
+      const aov = totalOrders > 0 ? totalSales / totalOrders : 0;
+
+      document.getElementById("kpiSales").textContent = fmtUSD(totalSales);
+      document.getElementById("kpiProfit").textContent = fmtUSD(totalProfit);
+      document.getElementById("kpiMargin").textContent = marginPct.toFixed(2) + "%";
+      document.getElementById("kpiOrders").textContent = fmtInt(totalOrders);
+      document.getElementById("kpiUnits").textContent = fmtInt(totalUnits);
+      document.getElementById("kpiAov").textContent = fmtUSD(aov);
+
+      // Monthly Trend
+      const monthMap = {};
+      rows.forEach(r => { monthMap[r.year_month] = (monthMap[r.year_month] || 0) + r.sales_amount; });
+      const months = Object.keys(monthMap).sort();
+      if (monthlyChart) monthlyChart.destroy();
+      monthlyChart = new Chart(document.getElementById("monthlyChart"), {
+        type: "line",
+        data: {
+          labels: months,
+          datasets: [{
+            label: "Monthly Sales ($)",
+            data: months.map(m => Number(monthMap[m].toFixed(2))),
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37, 99, 235, 0.12)",
+            fill: true,
+            tension: 0.25
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // Regional Performance
+      const regMap = {};
+      rows.forEach(r => {
+        if (!regMap[r.region]) regMap[r.region] = { sales: 0, profit: 0 };
+        regMap[r.region].sales += r.sales_amount;
+        regMap[r.region].profit += r.gross_profit;
+      });
+      const regs = Object.keys(regMap).sort((a, b) => regMap[b].sales - regMap[a].sales);
+      if (regionChart) regionChart.destroy();
+      regionChart = new Chart(document.getElementById("regionChart"), {
+        type: "bar",
+        data: {
+          labels: regs,
+          datasets: [
+            { label: "Total Sales ($)", data: regs.map(r => Number(regMap[r].sales.toFixed(2))), backgroundColor: "#0f2942" },
+            { label: "Gross Profit ($)", data: regs.map(r => Number(regMap[r].profit.toFixed(2))), backgroundColor: "#059669" }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // Top 10 Products
+      const prodMap = {};
+      rows.forEach(r => { prodMap[r.product_name] = (prodMap[r.product_name] || 0) + r.sales_amount; });
+      const top10 = Object.entries(prodMap).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      if (top10Chart) top10Chart.destroy();
+      top10Chart = new Chart(document.getElementById("top10Chart"), {
+        type: "bar",
+        data: {
+          labels: top10.map(x => x[0]),
+          datasets: [{
+            label: "Sales ($)",
+            data: top10.map(x => Number(x[1].toFixed(2))),
+            backgroundColor: "#2563eb"
+          }]
+        },
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false }
+      });
+
+      renderDrillTable(rows);
+    }
+
+    function renderDrillTable(rows) {
+      let filtered = rows;
+      let groupField = "category";
+      let headerLabel = "Category";
+      const bc = document.getElementById("drillBreadcrumb");
+      bc.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.textContent = "All Categories";
+      allBtn.onclick = () => { drillCategory = null; drillSubCategory = null; render(); };
+      bc.appendChild(allBtn);
+
+      if (drillCategory) {
+        filtered = filtered.filter(r => r.category === drillCategory);
+        groupField = "sub_category";
+        headerLabel = "Sub-Category";
+        bc.appendChild(document.createTextNode(" / "));
+        const catBtn = document.createElement("button");
+        catBtn.textContent = drillCategory;
+        catBtn.onclick = () => { drillSubCategory = null; render(); };
+        bc.appendChild(catBtn);
+      }
+      if (drillSubCategory) {
+        filtered = filtered.filter(r => r.sub_category === drillSubCategory);
+        groupField = "product_name";
+        headerLabel = "Product Name";
+        bc.appendChild(document.createTextNode(" / " + drillSubCategory));
+      }
+
+      document.getElementById("drillColHeader").textContent = headerLabel;
+      const agg = {};
+      filtered.forEach(r => {
+        const k = r[groupField];
+        if (!agg[k]) agg[k] = { units: 0, sales: 0, profit: 0 };
+        agg[k].units += r.quantity;
+        agg[k].sales += r.sales_amount;
+        agg[k].profit += r.gross_profit;
+      });
+
+      const tbody = document.getElementById("drillBody");
+      tbody.innerHTML = "";
+      Object.entries(agg).sort((a, b) => b[1].sales - a[1].sales).forEach(([key, val]) => {
+        const tr = document.createElement("tr");
+        const canDrill = !drillSubCategory;
+        if (canDrill) {
+          tr.className = "clickable";
+          tr.onclick = () => {
+            if (!drillCategory) drillCategory = key;
+            else if (!drillSubCategory) drillSubCategory = key;
+            render();
+          };
+        }
+        const mPct = val.sales > 0 ? (val.profit / val.sales) * 100 : 0;
+        tr.innerHTML = `
+          <td>${key}</td>
+          <td class="num">${fmtInt(val.units)}</td>
+          <td class="num">${fmtUSD(val.sales)}</td>
+          <td class="num">${fmtUSD(val.profit)}</td>
+          <td class="num">${mPct.toFixed(2)}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    ["slicerRegion", "slicerYear", "slicerCategory", "slicerSegment"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        drillCategory = null;
+        drillSubCategory = null;
+        render();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      ["slicerRegion", "slicerYear", "slicerCategory", "slicerSegment"].forEach(id => {
+        document.getElementById(id).value = "ALL";
+      });
+      drillCategory = null;
+      drillSubCategory = null;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

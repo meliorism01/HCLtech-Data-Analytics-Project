@@ -1,0 +1,19 @@
+product_sk,product_id,product_name,category,sub_category,unit_cost,list_price
+1,PROD-1001,ErgoMesh Executive Chair,Furniture,Chairs,185.0,329.99
+2,PROD-1002,Standing Desk Pro 60,Furniture,Tables,290.0,549.0
+3,PROD-1003,Modular Bookcase 5-Tier,Furniture,Bookcases,95.0,179.99
+4,PROD-1004,Acoustic Office Partition,Furniture,Furnishings,60.0,119.5
+5,PROD-1005,Conference Table Oak,Furniture,Tables,420.0,789.0
+6,PROD-2001,UltraBook Pro 14,Technology,Laptops,680.0,1149.0
+7,PROD-2002,4K IPS Monitor 27-inch,Technology,Monitors,210.0,379.99
+8,PROD-2003,Noise-Canceling Headset,Technology,Accessories,75.0,159.99
+9,PROD-2004,Wireless Mechanical Keyboard,Technology,Accessories,48.0,99.99
+10,PROD-2005,Enterprise Laser Printer,Technology,Machines,260.0,469.0
+11,PROD-2006,USB-C Thunderbolt Dock,Technology,Accessories,88.0,179.0
+12,PROD-2007,SmartMesh Wi-Fi Router,Technology,Networking,110.0,219.0
+13,PROD-3001,Heavy-Duty Paper Shredder,Office Supplies,Appliances,62.0,129.0
+14,PROD-3002,Ergonomic Gel Wrist Rest,Office Supplies,Binders,8.5,21.99
+15,PROD-3003,Archive Storage Boxes (12pk),Office Supplies,Storage,18.0,39.5
+16,PROD-3004,Thermal Label Maker,Office Supplies,Supplies,34.0,74.99
+17,PROD-3005,Premium Copy Paper Case,Office Supplies,Paper,24.0,48.0
+18,PROD-3006,Executive Leather Portfolio,Office Supplies,Binders,22.0,49.99
